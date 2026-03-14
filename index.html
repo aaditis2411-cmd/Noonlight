@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeHer - Premium Safety Hub</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+
+<body>
+    <!-- Background Elements -->
+    <div class="bg-decor">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <!-- Authentication Screen -->
+    <div id="auth-container" class="auth-page">
+        <div class="auth-card">
+            <div class="logo">
+                <i class="fa-solid fa-shield-heart" style="color:var(--primary); font-size: 2rem;"></i>
+                <h1>SafeHer</h1>
+            </div>
+            <h2 style="margin-top:20px; font-family:'Space Grotesk';">Safety Awaits</h2>
+            <p style="color:var(--text-muted); margin-top:8px;">Sign in to unlock your secure journey.</p>
+            
+            <form id="auth-form-root" class="auth-form" onsubmit="handleAuth(event)">
+                <input type="email" class="auth-input" placeholder="Email Address" required>
+                <input type="password" class="auth-input" placeholder="Password" required>
+                <button type="submit" class="auth-btn">Launch Secure Hub</button>
+            </form>
+            <p style="margin-top:24px; font-size:0.9rem; color:var(--text-muted);">Not safe yet? <span style="color:var(--text-dark); font-weight:700; cursor:pointer;">Join now</span></p>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div class="app-container hidden" id="main-app">
+        <!-- App Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-shield-heart" style="color:var(--primary);"></i>
+                <h1>SafeHer</h1>
+            </div>
+
+            <div class="mode-toggle">
+                <input type="radio" id="mode-women" name="nav-mode" value="women" checked onchange="setNavMode('women')">
+                <label for="mode-women">Women</label>
+                <input type="radio" id="mode-men" name="nav-mode" value="men" onchange="setNavMode('men')">
+                <label for="mode-men">Men</label>
+                <div class="slider"></div>
+            </div>
+
+            <div class="header-actions" style="display:flex; gap:16px;">
+                <button onclick="activateSpecificDisguise('calculator')" style="background:none; border:none; color:var(--text-dark); cursor:pointer; font-size:1.1rem;"><i class="fa-solid fa-calculator"></i></button>
+                <button onclick="activateSpecificDisguise('weather')" style="background:none; border:none; color:var(--text-dark); cursor:pointer; font-size:1.1rem;"><i class="fa-solid fa-cloud-sun"></i></button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="app-content">
+            <!-- Home Tab: Bento Hub -->
+            <div id="home-tab" class="tab-pane active">
+                <div class="bento-grid">
+                    <!-- SOS Section -->
+                    <div class="bento-item sos-card" onclick="triggerSos()">
+                        <button class="sos-trigger-btn">SOS</button>
+                        <div class="card-text">
+                            <h2 class="card-title">Emergency Alert</h2>
+                            <p class="card-desc">Notify local authorities and personal contacts instantly.</p>
+                        </div>
+                    </div>
+
+                    <!-- Daily Wisdom -->
+                    <div class="bento-item tips-card">
+                        <div>
+                            <div class="card-icon i-tips"><i class="fa-solid fa-lightbulb"></i></div>
+                            <h2 class="card-title">Safety Insight</h2>
+                            <p class="card-desc">Your awareness is your strongest shield. Keep your surroundings in check while traveling alone.</p>
+                        </div>
+                        <div class="tag tag-blue">Proactive</div>
+                    </div>
+
+                    <!-- System Status -->
+                    <div class="bento-item status-card">
+                        <div>
+                            <div class="card-icon i-status"><i class="fa-solid fa-shield-check"></i></div>
+                            <h2 class="card-title">System Shield</h2>
+                            <p class="card-desc">Advanced heuristic monitoring is protecting your current session in real-time.</p>
+                        </div>
+                        <div class="tag tag-active">Active</div>
+                    </div>
+
+                    <!-- Functional Tiles -->
+                    <div class="bento-item fake-card" onclick="triggerFakeCall()">
+                        <div class="card-icon i-fake"><i class="fa-solid fa-phone-volume"></i></div>
+                        <h2 class="card-title">Fake Call</h2>
+                        <p class="card-desc">Discreet exit strategy.</p>
+                    </div>
+
+                    <div class="bento-item record-card" onclick="startRecording()">
+                        <div class="card-icon i-record"><i class="fa-solid fa-video"></i></div>
+                        <h2 class="card-title">Record</h2>
+                        <p class="card-desc">Cloud-synced evidence.</p>
+                    </div>
+
+                    <div class="bento-item cabs-card" onclick="openCabs()">
+                        <div class="card-icon i-cabs"><i class="fa-solid fa-taxi"></i></div>
+                        <h2 class="card-title">Cabs & Rapido</h2>
+                        <p class="card-desc">Verified female drivers.</p>
+                    </div>
+
+                    <div class="bento-item defense-card" onclick="openSelfDefense()">
+                        <div class="card-icon i-defense"><i class="fa-solid fa-hand-fist"></i></div>
+                        <h2 class="card-title">Defense</h2>
+                        <p class="card-desc">Training techniques.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Journey Tab -->
+            <div id="journey-tab" class="tab-pane">
+                <div style="flex: 1; border-radius: 24px; overflow: hidden; position: relative; min-height: 400px; display: flex; flex-direction: column;">
+                    <div id="journey-map" style="flex: 1; width: 100%;"></div>
+                    <div style="position: absolute; top: 20px; left: 20px; right: 20px; z-index: 1000;">
+                         <div style="background:white; border-radius:16px; padding:12px 20px; display:flex; gap:12px; box-shadow:0 8px 30px rgba(0,0,0,0.1);">
+                             <i class="fa-solid fa-location-arrow" style="color:var(--text-muted);"></i>
+                             <input type="text" id="route-end" placeholder="Search secure destination..." style="border:none; outline:none; flex:1; font-size:0.95rem;">
+                             <button onclick="findRoute()" style="background:var(--text-dark); color:white; border:none; padding:8px 16px; border-radius:12px; cursor:pointer;"><i class="fa-solid fa-search"></i></button>
+                             <button id="alt-route-btn" class="hidden" onclick="findAlternateRoute()" style="background:var(--primary); color:white; border:none; padding:8px 16px; border-radius:12px; cursor:pointer; font-size:0.8rem; font-weight:600;">Alt Route</button>
+                         </div>
+                    </div>
+                    <div id="route-info-overlay" class="hidden" style="position: absolute; bottom: 20px; left: 20px; right: 20px; z-index: 1000; background: rgba(255,255,255,0.9); backdrop-filter: blur(10px); padding: 15px; border-radius: 16px; border: 1px solid rgba(0,0,0,0.05);">
+                        <h4 style="font-size: 0.9rem; margin-bottom: 4px;">Safest Path Active</h4>
+                        <p style="font-size: 0.8rem; color: var(--text-muted);">Avoiding unlit areas and high-risk zones.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation Bar -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" onclick="switchTab('home-tab', this)"><i class="fa-solid fa-house"></i></div>
+            <div class="nav-item" onclick="alert('Contacts Management Loading...')"><i class="fa-solid fa-user-friends"></i></div>
+            <div class="pulse-btn" onclick="triggerSos()"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="nav-item" onclick="switchTab('journey-tab', this); initJourneyMap()"><i class="fa-solid fa-map-marked-alt"></i></div>
+            <div class="nav-item" onclick="signOut()"><i class="fa-solid fa-arrow-right-from-bracket"></i></div>
+        </nav>
+    </div>
+
+    <!-- Modals & Overlays -->
+    <div id="fake-call-modal" class="hidden" style="position:fixed; inset:0; background:black; z-index:10000; color:white; display:flex; flex-direction:column; align-items:center; justify-content:space-around; padding:100px 40px;">
+        <div style="text-align:center;">
+             <img src="https://i.pravatar.cc/150?img=12" style="width:130px; border-radius:50%; margin-bottom:20px;">
+             <h1 style="font-family:'Space Grotesk'; font-size:2.5rem;">Dad</h1>
+             <p style="opacity:0.7;">Incoming Call...</p>
+        </div>
+        <div style="display:flex; gap:60px;">
+             <button onclick="closeModal('fake-call-modal')" style="width:80px; height:80px; border-radius:50%; background:#FF3B30; border:none; color:white; font-size:2rem; cursor:pointer;"><i class="fa-solid fa-phone-slash"></i></button>
+             <button style="width:80px; height:80px; border-radius:50%; background:#34C759; border:none; color:white; font-size:2rem; cursor:pointer;"><i class="fa-solid fa-phone"></i></button>
+        </div>
+    </div>
+
+    <!-- Safe Cabs & Rapido Modal -->
+    <div id="cabs-modal" class="hidden" style="position:fixed; inset:0; background:rgba(0,0,0,0.6); backdrop-filter:blur(10px); z-index:10002; display:flex; align-items:center; justify-content:center; padding:20px;">
+        <div style="background:var(--bg-white); width:100%; max-width:400px; border-radius:32px; padding:30px; box-shadow:0 20px 60px rgba(0,0,0,0.15);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+                <h2 style="font-family:'Space Grotesk'; font-size:1.5rem;">Safe Cabs & Rapido</h2>
+                <button onclick="closeModal('cabs-modal')" style="background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--text-muted);">&times;</button>
+            </div>
+            
+            <div style="background:var(--bg-base); border-radius:20px; padding:16px; margin-bottom:20px; display:flex; align-items:center; gap:12px; border:1px solid rgba(0,0,0,0.05);">
+                <i class="fa-solid fa-person-circle-check" style="color:var(--accent-green); font-size:1.4rem;"></i>
+                <div>
+                    <p style="font-weight:700; font-size:0.9rem;">Female Driver Preference</p>
+                    <p style="font-size:0.75rem; color:var(--text-muted);">Only matching with top-rated women partners.</p>
+                </div>
+                <div style="margin-left:auto;">
+                    <input type="checkbox" checked style="width:20px; height:20px; accent-color:var(--accent-green);">
+                </div>
+            </div>
+
+            <div style="display:grid; gap:12px;">
+                <button onclick="bookingAction('Cab')" style="background:var(--text-dark); color:white; padding:18px; border-radius:18px; border:none; font-weight:700; display:flex; align-items:center; gap:12px; cursor:pointer; transition:0.3s;">
+                    <i class="fa-solid fa-car"></i>
+                    <span>Book Safe Cab</span>
+                    <span style="margin-left:auto; font-size:0.8rem; opacity:0.7;">4 mins</span>
+                </button>
+                <button onclick="bookingAction('Rapido')" style="background:#FFC107; color:black; padding:18px; border-radius:18px; border:none; font-weight:700; display:flex; align-items:center; gap:12px; cursor:pointer; transition:0.3s;">
+                    <i class="fa-solid fa-motorcycle"></i>
+                    <span>Book Safe Rapido</span>
+                    <span style="margin-left:auto; font-size:0.8rem; opacity:0.8;">2 mins</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Specialized Disguise Overlays (Keep Hidden) -->
+    <div id="calculator-overlay" class="hidden" style="position:fixed; inset:0; background:#f4f4f4; z-index:10001; display:flex; align-items:center; justify-content:center;">
+        <div style="background:white; padding:30px; border-radius:32px; box-shadow:0 10px 40px rgba(0,0,0,0.1); width:320px;">
+            <div id="calc-display" style="background:#f9f9f9; padding:20px; text-align:right; font-size:2rem; margin-bottom:20px; border-radius:12px;">0</div>
+            <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:12px;">
+                <button onclick="calcInput('7')" style="padding:20px; border:none; background:#eee; border-radius:12px; cursor:pointer;">7</button>
+                <button onclick="calcInput('8')" style="padding:20px; border:none; background:#eee; border-radius:12px; cursor:pointer;">8</button>
+                <button onclick="calcInput('9')" style="padding:20px; border:none; background:#eee; border-radius:12px; cursor:pointer;">9</button>
+                <button onclick="calcInput('/')" style="padding:20px; border:none; background:#ddd; border-radius:12px; cursor:pointer;">÷</button>
+                <!-- Simplified for now -->
+                <button onclick="calcInput('C')" style="grid-column: span 3; padding:20px; border:none; background:#ff4444; color:white; border-radius:12px; cursor:pointer;">Clear</button>
+                <button onclick="calcInput('=')" id="calc-trigger" style="padding:20px; border:none; background:var(--accent-green); color:white; border-radius:12px; cursor:pointer;">=</button>
+            </div>
+            <p style="margin-top:20px; font-size:0.75rem; color:var(--text-muted); text-align:center;">Enter secure PIN & press =</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

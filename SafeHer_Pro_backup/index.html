@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeHer - Premium Safety Hub</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Ionicons & FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+
+<body>
+    <!-- Abstract Background Decor -->
+    <div class="bg-decor">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <!-- Auth Layer -->
+    <div id="auth-container" class="auth-page">
+        <div class="auth-card">
+            <div class="logo">
+                <i class="fa-solid fa-shield-heart" style="color:#FF2A5F;"></i>
+                <h1>SafeHer</h1>
+            </div>
+            <h2 style="margin-top:20px; font-family:'Space Grotesk';">Welcome Back</h2>
+            <p style="color:var(--text-muted); margin-top:8px;">Your safety, our priority.</p>
+            
+            <form id="auth-form" class="auth-form" onsubmit="handleAuth(event)">
+                <input type="email" class="auth-input" placeholder="Email Address" required>
+                <input type="password" class="auth-input" placeholder="Password" required>
+                <button type="submit" class="auth-btn">Launch Secure Hub</button>
+            </form>
+            <p style="margin-top:24px; font-size:0.9rem; color:var(--text-muted);">New member? <span style="color:var(--text-dark); font-weight:700; cursor:pointer;">Join us</span></p>
+        </div>
+    </div>
+
+    <!-- Main Application Master -->
+    <div class="app-container hidden" id="main-app">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-shield-heart" style="color:#FF2A5F;"></i>
+                <h1>SafeHer</h1>
+            </div>
+
+            <div class="nav-mode-toggle">
+                <input type="radio" id="mode-women" name="nav-mode" value="women" checked onchange="setNavMode('women')">
+                <label for="mode-women">Women</label>
+                <input type="radio" id="mode-men" name="nav-mode" value="men" onchange="setNavMode('men')">
+                <label for="mode-men">Men</label>
+                <div class="toggle-slider"></div>
+            </div>
+
+            <div class="disguise-actions" style="display:flex; gap:12px;">
+                <button class="icon-btn" onclick="activateSpecificDisguise('calculator')" style="background:none; border:none; cursor:pointer; color:var(--text-muted); font-size:1.2rem;"><i class="fa-solid fa-calculator"></i></button>
+                <button class="icon-btn" onclick="activateSpecificDisguise('weather')" style="background:none; border:none; cursor:pointer; color:var(--text-muted); font-size:1.2rem;"><i class="fa-solid fa-cloud-sun"></i></button>
+            </div>
+        </header>
+
+        <!-- Dashboard Master Content -->
+        <main class="app-content">
+            <!-- Home: Bento Hub -->
+            <div id="home-tab" class="tab-pane active">
+                <div class="bento-grid">
+                    <!-- SOS Card -->
+                    <div class="bento-item sos-card" onclick="triggerSos()">
+                        <button class="sos-trigger-btn">SOS</button>
+                        <div>
+                            <h2 class="card-title">Emergency Dispatch</h2>
+                            <p class="card-desc">One-tap alerts to emergency response teams and personal contacts.</p>
+                        </div>
+                    </div>
+
+                    <!-- Daily Tips -->
+                    <div class="bento-item tips-card">
+                        <div class="card-top">
+                            <div class="card-icon icon-tips"><i class="fa-solid fa-lightbulb"></i></div>
+                            <h2 class="card-title">Daily Insight</h2>
+                            <p class="card-desc">Safety is not just an absence of danger, but a presence of awareness. Keep your live track on during late commutes.</p>
+                        </div>
+                        <div class="tag tag-blue" style="width:fit-content; margin-top:20px;">Awareness</div>
+                    </div>
+
+                    <!-- System Health -->
+                    <div class="bento-item status-card">
+                        <div class="card-top">
+                            <div class="card-icon icon-status"><i class="fa-solid fa-shield-check"></i></div>
+                            <h2 class="card-title">System Shield</h2>
+                            <p class="card-desc">Your profile is currently protected by real-time heuristic monitoring and active GPS tracking.</p>
+                        </div>
+                        <div class="tag tag-active" style="width:fit-content; margin-top:20px;">Protected</div>
+                    </div>
+
+                    <!-- Quick Action Items -->
+                    <div class="bento-item fake-card" onclick="triggerFakeCall()">
+                        <div class="card-top">
+                            <div class="card-icon icon-fake"><i class="fa-solid fa-phone-volume"></i></div>
+                            <h2 class="card-title">Fake Call</h2>
+                        </div>
+                        <p class="card-desc">Discreet exit strategy.</p>
+                    </div>
+
+                    <div class="bento-item record-card" onclick="startRecording()">
+                        <div class="card-top">
+                            <div class="card-icon icon-record"><i class="fa-solid fa-video"></i></div>
+                            <h2 class="card-title">Surveillance</h2>
+                        </div>
+                        <p class="card-desc">Cloud-synced recording.</p>
+                    </div>
+
+                    <div class="bento-item cabs-card" onclick="openCabs()">
+                        <div class="card-top">
+                            <div class="card-icon icon-cabs"><i class="fa-solid fa-taxi"></i></div>
+                            <h2 class="card-title">Safe Cabs</h2>
+                        </div>
+                        <p class="card-desc">Verified drivers only.</p>
+                    </div>
+
+                    <div class="bento-item defense-card" onclick="openSelfDefense()">
+                        <div class="card-top">
+                            <div class="card-icon icon-defense"><i class="fa-solid fa-hand-fist"></i></div>
+                            <h2 class="card-title">Defense Hub</h2>
+                        </div>
+                        <p class="card-desc">Elite training guides.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Journey Tab -->
+            <div id="journey-tab" class="tab-pane">
+                <div class="map-container">
+                    <div class="journey-search-overlay">
+                        <div style="background:white; border-radius:16px; padding:12px 20px; display:flex; align-items:center; gap:12px; box-shadow:0 8px 30px rgba(0,0,0,0.08);">
+                            <i class="fa-solid fa-location-dot" style="color:var(--text-muted);"></i>
+                            <input type="text" id="route-end" placeholder="Secure destination search..." style="border:none; outline:none; flex:1; font-family:inherit;">
+                            <button onclick="findRoute()" style="background:var(--text-dark); color:white; border:none; padding:8px 16px; border-radius:12px; cursor:pointer;"><i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    <div id="journey-map"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Fixed Interactive Nav -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" onclick="switchTab('home-tab', this)"><i class="fa-solid fa-house"></i></div>
+            <div class="nav-item" onclick="alert('Contacts Panel')"><i class="fa-solid fa-user-group"></i></div>
+            <div class="main-pulse-btn" onclick="triggerSos()"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="nav-item" onclick="switchTab('journey-tab', this); initJourneyMap()"><i class="fa-solid fa-map-location-dot"></i></div>
+            <div class="nav-item" onclick="signOut()"><i class="fa-solid fa-arrow-right-from-bracket"></i></div>
+        </nav>
+    </div>
+
+    <!-- Specialized Modals -->
+    <div id="fake-call-modal" class="hidden" style="position:fixed; inset:0; background:black; z-index:10000; color:white; display:flex; flex-direction:column; align-items:center; justify-content:space-around; padding:100px 40px;">
+        <div style="text-align:center;">
+             <img src="https://i.pravatar.cc/150?img=32" style="width:120px; height:120px; border-radius:50%; margin-bottom:20px;">
+             <h1 style="font-family:'Space Grotesk'; font-size:2.5rem;">Dad</h1>
+             <p style="opacity:0.7;">Calling...</p>
+        </div>
+        <div style="display:flex; gap:60px;">
+             <button onclick="closeModal('fake-call-modal')" style="width:80px; height:80px; border-radius:50%; background:#FF3B30; border:none; color:white; font-size:2rem; cursor:pointer;"><i class="fa-solid fa-phone-slash"></i></button>
+             <button style="width:80px; height:80px; border-radius:50%; background:#34C759; border:none; color:white; font-size:2rem; cursor:pointer;"><i class="fa-solid fa-phone"></i></button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
